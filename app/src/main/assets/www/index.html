@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#04151A" />
+  <title>৩০ ত্রিশ পারা কোরআন</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="mode-library">
+  <div id="app" class="app-shell">
+
+    <!-- ==================== LIBRARY VIEW (Aqua Islamic Library) ==================== -->
+    <section id="library-view" class="view view-library active" aria-label="কোরআন লাইব্রেরি">
+      <header class="library-header">
+        <div class="library-header-pattern" aria-hidden="true"></div>
+
+        <div class="library-top-bar">
+          <div class="brand-lockup">
+            <div class="brand-emblem" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+                <rect x="8" y="8" width="24" height="24" rx="2" stroke="#E2B95B" stroke-width="1.6" />
+                <rect x="8" y="8" width="24" height="24" rx="2" stroke="#E2B95B" stroke-width="1.6" transform="rotate(45 20 20)" />
+                <path d="M13 17.5C15.5 16.5 18 17 20 18.8C22 17 24.5 16.5 27 17.5V24.5C24.5 23.6 22 24.1 20 25.8C18 24.1 15.5 23.6 13 24.5V17.5Z" stroke="#00D4C8" stroke-width="1.5" stroke-linejoin="round" />
+                <circle cx="20" cy="13.2" r="1.4" fill="#00D4C8" />
+              </svg>
+            </div>
+            <div class="brand-text">
+              <h1 class="app-title">৩০ ত্রিশ পারা কোরআন</h1>
+              <p class="app-subtitle">القرآن الكريم • ১১৪ সূরা • ৩০ পারা • ৬,২৩৬ আয়াত</p>
+            </div>
+          </div>
+
+          <button id="btn-info" class="icon-btn" type="button" aria-label="অ্যাপ তথ্য ও তানযীল যাচাইকরণ" title="তথ্য ও যাচাইকরণ">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Continue Reading / Last Position Hero Card -->
+        <button id="last-read-card" class="last-read-card" type="button" aria-label="সর্বশেষ পাঠ থেকে পুনরায় শুরু করুন">
+          <div class="last-read-glow" aria-hidden="true"></div>
+          <div class="last-read-content">
+            <div class="last-read-meta">
+              <span class="last-read-badge">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span id="last-read-label">সর্বশেষ পাঠ</span>
+              </span>
+              <span id="last-read-scope" class="last-read-scope">পারা ১</span>
+            </div>
+            <div class="last-read-main">
+              <div class="last-read-titles">
+                <div id="last-read-title-bn" class="last-read-title-bn">সূরা আল-ফাতিহা</div>
+                <div id="last-read-subtitle" class="last-read-subtitle">আয়াত ১ • পড়া শুরু করুন</div>
+              </div>
+              <div id="last-read-title-ar" class="last-read-title-ar" dir="rtl" lang="ar">سورة الفاتحة</div>
+            </div>
+            <div class="last-read-footer">
+              <span class="offline-pill">১০০% অফলাইন • বিশুদ্ধ উসমানী আরবি</span>
+              <span class="resume-cta">
+                <span>পড়ুন</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Search Input -->
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            id="search-input"
+            class="search-input"
+            type="search"
+            inputmode="search"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="সূরা বা পারা খুঁজুন (যেমন: ইয়াসীন, বাকারা, পারা ৩০, 36)..."
+            aria-label="সূরা বা পারা খুঁজুন"
+          />
+          <button id="btn-clear-search" class="clear-search-btn hidden" type="button" aria-label="অনুসন্ধান মুছুন">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Library Segmented Tabs -->
+        <nav class="library-tabs" role="tablist" aria-label="কোরআন বিভাগ">
+          <button id="tab-juz" class="tab-btn active" role="tab" aria-selected="true" data-tab="juz" type="button">
+            <span>৩০ পারা</span>
+            <span class="tab-count" id="count-juz">৩০</span>
+          </button>
+          <button id="tab-surah" class="tab-btn" role="tab" aria-selected="false" data-tab="surah" type="button">
+            <span>১১৪ সূরা</span>
+            <span class="tab-count" id="count-surah">১১৪</span>
+          </button>
+          <button id="tab-bookmarks" class="tab-btn" role="tab" aria-selected="false" data-tab="bookmarks" type="button">
+            <span>বুকমার্ক</span>
+            <span class="tab-count" id="count-bookmarks">০</span>
+          </button>
+        </nav>
+      </header>
+
+      <main id="library-content" class="library-content">
+        <!-- Loading State -->
+        <div id="loading-state" class="loading-state" role="status" aria-live="polite">
+          <div class="loading-spinner" aria-hidden="true"></div>
+          <p class="loading-title">আল-কুরআনুল কারীম লোড হচ্ছে...</p>
+          <p class="loading-sub">৬,২৩৬টি বিশুদ্ধ উসমানী আরবি আয়াত প্রস্তুত করা হচ্ছে</p>
+        </div>
+
+        <!-- Dynamic Cards Container -->
+        <div id="library-list" class="library-list hidden"></div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="empty-state hidden">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="48" height="48" fill="none">
+              <rect x="10" y="10" width="28" height="28" rx="4" stroke="#00D4C8" stroke-width="1.8" opacity="0.65" />
+              <rect x="10" y="10" width="28" height="28" rx="4" stroke="#E2B95B" stroke-width="1.8" transform="rotate(45 24 24)" opacity="0.65" />
+              <circle cx="24" cy="24" r="5" stroke="#E2B95B" stroke-width="1.8" />
+            </svg>
+          </div>
+          <h2 id="empty-title" class="empty-title">কোনো ফলাফল পাওয়া যায়নি</h2>
+          <p id="empty-desc" class="empty-desc">অন্য সূরার নাম বা পারা নম্বর দিয়ে আবার চেষ্টা করুন।</p>
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== READER VIEW (Pure Black #000000) ==================== -->
+    <section id="reader-view" class="view view-reader" aria-label="কোরআন পাঠক">
+      <header class="reader-header">
+        <button id="btn-back" class="icon-btn reader-icon-btn" type="button" aria-label="লাইব্রেরিতে ফিরে যান">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+
+        <div class="reader-title-group">
+          <div id="reader-title" class="reader-title">পারা ১</div>
+          <div id="reader-subtitle" class="reader-subtitle">আল-ফাতিহা ১:১ — আল-বাকারা ২:১৪১</div>
+        </div>
+
+        <div class="reader-actions">
+          <button id="btn-layout-toggle" class="icon-btn reader-icon-btn" type="button" aria-label="পাঠের ধরন পরিবর্তন করুন (আয়াত / মুসহাফ)" title="আয়াত / মুসহাফ ভিউ">
+            <svg id="icon-layout-mushaf" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z" />
+              <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z" />
+            </svg>
+            <svg id="icon-layout-list" class="hidden" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="8" y1="6" x2="21" y2="6" />
+              <line x1="8" y1="12" x2="21" y2="12" />
+              <line x1="8" y1="18" x2="21" y2="18" />
+              <circle cx="4" cy="6" r="1.3" fill="currentColor" />
+              <circle cx="4" cy="12" r="1.3" fill="currentColor" />
+              <circle cx="4" cy="18" r="1.3" fill="currentColor" />
+            </svg>
+          </button>
+
+          <button id="btn-jump" class="icon-btn reader-icon-btn" type="button" aria-label="নির্দিষ্ট আয়াতে যান" title="দ্রুত যান">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+            </svg>
+          </button>
+
+          <button id="btn-settings" class="icon-btn reader-icon-btn" type="button" aria-label="আরবি ফন্ট ও সাইজ সেটিংস" title="ফন্ট সেটিংস">
+            <span class="aa-glyph" aria-hidden="true">ع</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="reader-scroll" class="reader-scroll">
+        <div id="reader-body" class="reader-body"></div>
+
+        <!-- Previous / Next Navigation -->
+        <footer class="reader-nav-footer">
+          <button id="btn-prev-section" class="nav-pill-btn" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            <span id="prev-section-label">পূর্ববর্তী</span>
+          </button>
+          <button id="btn-next-section" class="nav-pill-btn nav-pill-primary" type="button">
+            <span id="next-section-label">পরবর্তী</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </footer>
+      </main>
+
+      <!-- Floating Action Bar for Mushaf Mode Verse Tap -->
+      <div id="mushaf-action-bar" class="mushaf-action-bar hidden" role="region" aria-label="নির্বাচিত আয়াত">
+        <div class="mushaf-action-info">
+          <span id="mushaf-selected-ref" class="mushaf-selected-ref">সূরা ১ • আয়াত ১</span>
+          <span id="mushaf-selected-juz" class="mushaf-selected-juz">পারা ১</span>
+        </div>
+        <div class="mushaf-action-buttons">
+          <button id="mushaf-btn-bookmark" class="mushaf-chip-btn" type="button">বুকমার্ক</button>
+          <button id="mushaf-btn-lastread" class="mushaf-chip-btn" type="button">সর্বশেষ পাঠ</button>
+          <button id="mushaf-btn-close" class="mushaf-close-btn" type="button" aria-label="বন্ধ করুন">✕</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TYPOGRAPHY SETTINGS SHEET ==================== -->
+    <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-heading">
+      <div class="modal-sheet">
+        <div class="modal-handle" aria-hidden="true"></div>
+        <div class="modal-header">
+          <h2 id="settings-heading" class="modal-title">আরবি পাঠ সেটিংস</h2>
+          <button class="icon-btn modal-close" data-close-modal="modal-settings" type="button" aria-label="বন্ধ করুন">✕</button>
+        </div>
+
+        <div class="setting-block">
+          <div class="setting-row-head">
+            <label for="font-size-range" class="setting-label">আরবি অক্ষরের আকার</label>
+            <span id="font-size-value" class="setting-value">32px</span>
+          </div>
+          <div class="font-size-controls">
+            <button id="btn-font-dec" class="step-btn" type="button" aria-label="ফন্ট ছোট করুন">A−</button>
+            <input id="font-size-range" class="aqua-slider" type="range" min="22" max="48" step="2" value="32" />
+            <button id="btn-font-inc" class="step-btn" type="button" aria-label="ফন্ট বড় করুন">A+</button>
+          </div>
+          <div id="font-preview" class="font-preview" dir="rtl" lang="ar">
+            بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ <span class="ayah-end-mark">﴿١﴾</span>
+          </div>
+        </div>
+
+        <div class="setting-block">
+          <div class="setting-label">উসমানী আরবি ফন্ট</div>
+          <div class="choice-grid" id="font-family-choices">
+            <button class="choice-chip active" data-font="amiri-quran" type="button">Amiri Quran</button>
+            <button class="choice-chip" data-font="scheherazade" type="button">Scheherazade</button>
+            <button class="choice-chip" data-font="amiri" type="button">Amiri Classic</button>
+          </div>
+        </div>
+
+        <div class="setting-block">
+          <div class="setting-label">পাঠের ধরন</div>
+          <div class="choice-grid two-col" id="layout-mode-choices">
+            <button class="choice-chip active" data-layout="verse" type="button">আয়াত ভিউ</button>
+            <button class="choice-chip" data-layout="mushaf" type="button">মুসহাফ ভিউ</button>
+          </div>
+        </div>
+
+        <div class="setting-block">
+          <div class="setting-label">লাইনের ফাঁকা স্থান</div>
+          <div class="choice-grid" id="line-height-choices">
+            <button class="choice-chip" data-lh="2.15" type="button">স্বাভাবিক</button>
+            <button class="choice-chip active" data-lh="2.45" type="button">আরামদায়ক</button>
+            <button class="choice-chip" data-lh="2.8" type="button">বিস্তৃত</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== QUICK JUMP MODAL ==================== -->
+    <div id="modal-jump" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="jump-heading">
+      <div class="modal-sheet">
+        <div class="modal-handle" aria-hidden="true"></div>
+        <div class="modal-header">
+          <h2 id="jump-heading" class="modal-title">দ্রুত সূরা বা আয়াতে যান</h2>
+          <button class="icon-btn modal-close" data-close-modal="modal-jump" type="button" aria-label="বন্ধ করুন">✕</button>
+        </div>
+        <div id="jump-list" class="jump-list"></div>
+      </div>
+    </div>
+
+    <!-- ==================== INFO & VERIFICATION MODAL ==================== -->
+    <div id="modal-info" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="info-heading">
+      <div class="modal-sheet">
+        <div class="modal-handle" aria-hidden="true"></div>
+        <div class="modal-header">
+          <h2 id="info-heading" class="modal-title">৩০ ত্রিশ পারা কোরআন</h2>
+          <button class="icon-btn modal-close" data-close-modal="modal-info" type="button" aria-label="বন্ধ করুন">✕</button>
+        </div>
+
+        <div class="info-stats-grid">
+          <div class="info-stat-card">
+            <div id="verify-juz-count" class="info-stat-num">৩০</div>
+            <div class="info-stat-lbl">পারা (Juz)</div>
+          </div>
+          <div class="info-stat-card">
+            <div id="verify-surah-count" class="info-stat-num">১১৪</div>
+            <div class="info-stat-lbl">সূরা (Surah)</div>
+          </div>
+          <div class="info-stat-card">
+            <div id="verify-ayah-count" class="info-stat-num">৬,২৩৬</div>
+            <div class="info-stat-lbl">আয়াত (Ayah)</div>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <h3 class="info-panel-title">বিশুদ্ধ উৎস ও যাচাইকরণ</h3>
+          <p class="info-panel-text">
+            এই অ্যাপের সম্পূর্ণ ১১৪টি সূরা, ৩০টি পারা ও ৬,২৩৬টি আরবি আয়াত সরাসরি অনুমোদিত <strong>Tanzil.net (Quran Uthmani Script v1.1)</strong> থেকে সংগৃহীত ও যাচাইকৃত। কোনো আয়াত পরিবর্তন বা সংযোজন করা হয়নি।
+          </p>
+          <p class="info-panel-meta">লাইসেন্স: Creative Commons Attribution 3.0 (CC BY 3.0) — tanzil.net</p>
+          <p id="verify-sha" class="info-sha"></p>
+        </div>
+
+        <div class="info-panel">
+          <h3 class="info-panel-title">গোপনীয়তা ও অফলাইন নিশ্চয়তা</h3>
+          <ul class="privacy-list">
+            <li>১০০% অফলাইন পাঠ — কোনো ইন্টারনেট সংযোগ বা অনুমতির প্রয়োজন নেই।</li>
+            <li>সম্পূর্ণ বিজ্ঞাপনমুক্ত ও কোনো অ্যানালিটিক্স বা ট্র্যাকিং নেই।</li>
+            <li>কোনো ব্যক্তিগত তথ্য সংগ্রহ বা সার্ভারে প্রেরণ করা হয় না।</li>
+            <li>কেবলমাত্র বিশুদ্ধ উসমানী আরবি আয়াত — কোনো অডিও, ভিডিও বা অনুবাদ নেই।</li>
+            <li>বুকমার্ক ও সর্বশেষ পাঠের অবস্থান কেবল আপনার ডিভাইসেই সংরক্ষিত থাকে।</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  </div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>

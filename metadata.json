@@ -1,0 +1,6 @@
+{
+  "name": "৩০ ত্রিশ পারা কোরআন",
+  "description": "সম্পূর্ণ অফলাইন আল-কুরআনুল কারীম — ১১৪ সূরা, ৩০ পারা ও ৬,২৩৬টি বিশুদ্ধ উসমানী আরবি আয়াত (Tanzil Uthmani)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
